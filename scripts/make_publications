@@ -40,7 +40,7 @@ replace_tag "$outfile" '</span>' ''
 
 # remove the code environment around arxiv
 replace_tag "$outfile" '<code>arXiv' 'arXiv'
-replace_tag "$outfile" ']<code></a>' ']</a>'
+replace_tag "$outfile" ']</code></a>' ']</a>'
 
 # insert linebreaks before & after title
 replace_tag "$outfile" ', <em>' ',<br><em>'
@@ -60,6 +60,10 @@ replace_tag "$outfile" '<strong>L. Thiele</strong>' "$my_name"
 # surround by list environment
 sed -i '1s/^/<ol class="publist">\n/' "$outfile"
 echo '</ol>' >> "$outfile"
+
+# remove the "minipage" things
+replace_tag "$outfile" '<div class="minipage">' ''
+replace_tag "$outfile" '</div>' ''
 
 
 # filter according to authorship

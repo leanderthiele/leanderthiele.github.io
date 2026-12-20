@@ -1,4 +1,4 @@
-all: data/cv.pdf data/publist.pdf data/bg.jpg index.html cv.html code.html teaching1.html about.html cosmovis
+all: data/cv.pdf data/publist.pdf data/bg.jpg data/small_holmdel.jpg data/small_port_jeff.jpg index.html cv.html code.html teaching1.html about.html cosmovis
 
 tex/citations.tex: scripts/make_citations_tex scripts/download_citations ALWAYS
 	./scripts/make_citations_tex
@@ -60,6 +60,13 @@ about.html: src/template.html src/about.src.html scripts/make_html
 data/bg.jpg: data/TNG300_projected_DM.npy data/TNG300_projected_PE.npy scripts/make_background
 	./scripts/make_background
 
+data/small_holmdel.jpg: data/holmdel.jpg scripts/make_photos
+	./scripts/make_photos holmdel.jpg
+
+data/small_port_jeff.jpg: data/port_jeff.jpg scripts/make_photos
+	./scripts/make_photos port_jeff.jpg
+
+
 .PHONY: cosmovis resources/cosmovis
 
 cosmovis: resources/cosmovis
@@ -78,3 +85,5 @@ clean:
 	rm src/talks.src.html
 	rm data/cv.pdf
 	rm data/bg.jpg
+	rm data/small_holmdel.jpg
+	rm data/small_port_jeff.jpg

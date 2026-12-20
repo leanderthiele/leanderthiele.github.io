@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+photo="$1"
+
+infile="data/$photo"
+outfile="data/small_$photo"
+
+gm convert "$infile" \
+  -auto-orient \
+  -resize '800x800>' \
+  -strip \
+  -quality 82 \
+  "$outfile"
